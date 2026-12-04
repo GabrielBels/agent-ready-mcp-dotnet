@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: global.json
+      - name: Restore
+        run: dotnet restore AgentReadyMcp.slnx
+      - name: Build (warnings as errors)
+        run: dotnet build AgentReadyMcp.slnx --no-restore -c Release
+      - name: Test and offline evals (no network, no model, no API key)
+        run: dotnet test AgentReadyMcp.slnx --no-build -c Release --logger "trx;LogFileName=results.trx"

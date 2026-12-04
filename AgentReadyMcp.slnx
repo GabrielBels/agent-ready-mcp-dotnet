@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AcmeBilling.McpServer/AcmeBilling.McpServer.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AcmeBilling.McpServer.Tests/AcmeBilling.McpServer.Tests.csproj" />
+  </Folder>
+</Solution>
